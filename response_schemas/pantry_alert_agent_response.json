@@ -1,0 +1,48 @@
+{
+  "agent_name": "Pantry Alert Agent",
+  "agent_id": "69a06d9bbcb77182bbad658d",
+  "description": "Analyzes pantry inventory data for items that are low in quantity or approaching expiry dates, generates prioritized alert messages with recommended actions (restock, use soon, discard).",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "alerts": [
+        {
+          "itemName": "string",
+          "alertType": "string",
+          "priority": "string",
+          "message": "string",
+          "recommendedAction": "string",
+          "daysUntilExpiry": "string"
+        }
+      ],
+      "summary": {
+        "totalAlerts": "number",
+        "highPriority": "number",
+        "mediumPriority": "number",
+        "lowPriority": "number"
+      }
+    }
+  },
+  "example_response": {
+    "result": {
+      "alerts": [
+        {
+          "itemName": "sample string",
+          "alertType": "sample string",
+          "priority": "sample string",
+          "message": "sample string",
+          "recommendedAction": "sample string",
+          "daysUntilExpiry": "sample"
+        }
+      ],
+      "summary": {
+        "totalAlerts": 0,
+        "highPriority": 0,
+        "mediumPriority": 0,
+        "lowPriority": 0
+      }
+    }
+  }
+}

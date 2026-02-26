@@ -1,0 +1,56 @@
+{
+  "agent_name": "Recipe Suggestion Agent",
+  "agent_id": "69a06d9bbcb77182bbad658b",
+  "description": "Analyzes current pantry items passed as context and suggests creative, practical recipes with step-by-step instructions. Considers dietary preferences, cuisine variety, and ingredient availability.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "recipes": [
+        {
+          "name": "string",
+          "description": "string",
+          "cookingTime": "string",
+          "difficulty": "string",
+          "ingredientMatchPercent": "number",
+          "ingredients": [
+            {
+              "name": "string",
+              "fromPantry": "boolean",
+              "quantity": "string"
+            }
+          ],
+          "steps": [
+            "string"
+          ],
+          "cuisineType": "string"
+        }
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "recipes": [
+        {
+          "name": "sample string",
+          "description": "sample string",
+          "cookingTime": "sample string",
+          "difficulty": "sample string",
+          "ingredientMatchPercent": 0,
+          "ingredients": [
+            {
+              "name": "sample string",
+              "fromPantry": false,
+              "quantity": "sample string"
+            }
+          ],
+          "steps": [
+            "sample string"
+          ],
+          "cuisineType": "sample string"
+        }
+      ]
+    }
+  }
+}

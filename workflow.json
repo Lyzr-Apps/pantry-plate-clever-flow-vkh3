@@ -1,0 +1,93 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "recipe_agent",
+      "type": "Agent",
+      "label": "Recipe Suggestion Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a06d9bbcb77182bbad658b",
+      "agent_config": {
+        "name": "Recipe Suggestion Agent",
+        "description": "Analyzes current pantry items passed as context and suggests creative, practical recipes with step-by-step instructions. Considers dietary preferences, cuisine variety, and ingredient availability.",
+        "agent_role": "Expert culinary chef and recipe creator",
+        "agent_goal": "Analyze pantry ingredients provided as context and suggest creative, practical recipes with step-by-step cooking instructions, considering dietary preferences and cuisine variety.",
+        "provider_id": "perplexity",
+        "model": "sonar-pro",
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "tools": [],
+        "image_output_config": null,
+        "voice_config": null,
+        "file_output": false,
+        "trigger": "Suggest Recipes button on Recipes Page"
+      }
+    },
+    {
+      "id": "alert_agent",
+      "type": "Agent",
+      "label": "Pantry Alert Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a06d9bbcb77182bbad658d",
+      "agent_config": {
+        "name": "Pantry Alert Agent",
+        "description": "Analyzes pantry inventory data for items that are low in quantity or approaching expiry dates, generates prioritized alert messages with recommended actions (restock, use soon, discard).",
+        "agent_role": "Pantry inventory analyst and alert generator",
+        "agent_goal": "Analyze pantry inventory data for items that are low in quantity or approaching expiry dates, and generate prioritized alert messages with recommended actions.",
+        "provider_id": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1,
+        "tools": [],
+        "image_output_config": null,
+        "voice_config": null,
+        "file_output": false,
+        "trigger": "Scheduled: Daily at 8:00 AM",
+        "schedule": {
+          "schedule_id": "69a06dae25d4d77f732e6803",
+          "cron_expression": "0 8 * * *",
+          "timezone": "America/New_York",
+          "is_active": false
+        }
+      }
+    },
+    {
+      "id": "invite_agent",
+      "type": "Agent",
+      "label": "Member Invitation Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a06dae065e1e60f38a343e",
+      "agent_config": {
+        "name": "Member Invitation Agent",
+        "description": "Composes and sends personalized family invitation emails to new members when admin provides their email address, including household name and onboarding instructions.",
+        "agent_role": "Family invitation coordinator and email composer",
+        "agent_goal": "Compose and send personalized family invitation emails to new members when admin provides their email address, including household name and onboarding instructions.",
+        "provider_id": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.4,
+        "top_p": 1,
+        "tools": [
+          {
+            "tool_name": "GMAIL",
+            "tool_source": "composio",
+            "action_names": ["GMAIL_SEND_EMAIL"]
+          }
+        ],
+        "image_output_config": null,
+        "voice_config": null,
+        "file_output": false,
+        "trigger": "Send Invite button on Admin > Members Page"
+      }
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "recipe_agent" },
+    { "source": "input_node", "target": "alert_agent" },
+    { "source": "input_node", "target": "invite_agent" }
+  ]
+}

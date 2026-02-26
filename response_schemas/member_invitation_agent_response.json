@@ -1,0 +1,26 @@
+{
+  "agent_name": "Member Invitation Agent",
+  "agent_id": "69a06dae065e1e60f38a343e",
+  "description": "Composes and sends personalized family invitation emails to new members when admin provides their email address, including household name and onboarding instructions.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "emailSent": "boolean",
+      "recipientEmail": "string",
+      "subject": "string",
+      "emailBody": "string",
+      "confirmationMessage": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "emailSent": false,
+      "recipientEmail": "sample string",
+      "subject": "sample string",
+      "emailBody": "sample string",
+      "confirmationMessage": "sample string"
+    }
+  }
+}
